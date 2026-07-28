@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Plan · Weekly Tray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #21252a;
+    --bg-panel: #2a2f35;
+    --bg-raised: #33393f;
+    --steel-line: #454c53;
+    --turmeric: #e3a008;
+    --turmeric-dim: #b98209;
+    --eat: #82ab73;
+    --eat-dim: #5d7d52;
+    --avoid: #c1613f;
+    --avoid-dim: #96482d;
+    --cream: #f4efe3;
+    --muted: #9aa2ab;
+    --muted-2: #6f7680;
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(227,160,8,0.06), transparent 45%),
+      radial-gradient(circle at 90% 10%, rgba(130,171,115,0.05), transparent 40%);
+    color: var(--cream);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  header.hero{
+    padding: 36px 0 24px;
+    border-bottom: 1px solid var(--steel-line);
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--turmeric);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 7px; height: 7px;
+    background: var(--turmeric);
+    border-radius: 50%;
+    display:inline-block;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(30px, 7vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  h1 em{
+    font-style: italic;
+    font-weight: 500;
+    color: var(--eat);
+  }
+
+  .hero-sub{
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 46ch;
+  }
+
+  /* gauge */
+  .gauge-block{
+    margin-top: 26px;
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+  }
+  .gauge-labels{
+    display:flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .gauge-labels b{ color: var(--cream); font-weight:600; }
+  .gauge-track{
+    position: relative;
+    height: 10px;
+    background: var(--bg-raised);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .gauge-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    width: 100%;
+    background: linear-gradient(90deg, var(--avoid-dim), var(--turmeric-dim) 55%, var(--eat));
+    border-radius: 6px;
+  }
+  .gauge-target{
+    position:absolute; top:-4px; bottom:-4px;
+    width: 22%;
+    right: 8%;
+    border-left: 2px dashed rgba(244,239,227,0.55);
+    border-right: 2px dashed rgba(244,239,227,0.55);
+  }
+  .gauge-foot{
+    display:flex; justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted-2);
+  }
+
+  /* ---------- CHANGES SECTION ---------- */
+
+  section.changes{
+    padding: 30px 0 6px;
+  }
+  .section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .section-note{
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .change-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .change-card{
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: var(--radius);
+    padding: 14px 14px 13px;
+  }
+  .change-card .tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--turmeric);
+    margin-bottom: 6px;
+    display:block;
+  }
+  .change-card p{
+    font-size: 13.5px;
+    color: var(--cream);
+    opacity: 0.92;
+  }
+  .change-card p b{ color: var(--eat); font-weight:600; }
+
+  /* ---------- DAY TABS (tiffin lids) ---------- */
+
+  section.tray{
+    padding: 34px 0 0;
+  }
+
+  .day-scroller{
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-scroller::-webkit-scrollbar{ display:none; }
+
+  .day-tab{
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 58px;
+    padding: 12px 0 10px;
+    text-align: center;
+    background: linear-gradient(180deg, #3a4048, #2c3137);
+    border: 1px solid var(--steel-line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .day-tab .d{
+    font-size: 16px;
+    font-weight: 600;
+    display:block;
+  }
+  .day-tab .full{
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+  .day-tab.active{
+    background: linear-gradient(180deg, #4a4130, #383020);
+    border-color: var(--turmeric-dim);
+    color: var(--turmeric);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  }
+  .day-tab.active .d{ color: var(--turmeric); }
+
+  /* ---------- MEAL COMPARTMENTS ---------- */
+
+  .day-heading{
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 6px 0 18px;
+  }
+
+  .compartment{
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .compartment-head{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--steel-line);
+  }
+  .compartment-head .meal-name{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .compartment-head .meal-time{
+    font-size: 11px;
+    color: var(--muted-2);
+  }
+
+  .boost-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--eat);
+    background: rgba(130,171,115,0.12);
+    border: 1px solid rgba(130,171,115,0.3);
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin: 10px 16px 0;
+    width: fit-content;
+  }
+  .boost-badge::before{ content:"+"; font-weight:700; }
+
+  .meal-body{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .col{ padding: 13px 16px 16px; }
+  .col.choose{ border-right: 1px solid var(--steel-line); }
+  .col-title{
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+  }
+  .col.choose .col-title{ color: var(--eat); }
+  .col.avoid .col-title{ color: var(--avoid); }
+
+  ul.food-list{ list-style: none; }
+  ul.food-list li{
+    font-size: 13.5px;
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+  .col.choose li::before{
+    content:"✓";
+    position:absolute; left:0; top:5px;
+    color: var(--eat);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .col.avoid li::before{
+    content:"×";
+    position:absolute; left:0; top:4px;
+    color: var(--avoid);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .col.avoid li{ opacity: 0.65; }
+
+  /* ---------- RULES / STRENGTH / FLEX ---------- */
+
+  section.rules{ padding: 36px 0 6px; }
+
+  .rule-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .rule-card{
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    text-align:center;
+  }
+  .rule-card .big{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--turmeric);
+    display:block;
+    margin-bottom: 4px;
+  }
+  .rule-card .lbl{
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .strength-box{
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+  .strength-box h3{
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .strength-box .why{
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .circuit{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .circuit span{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--steel-line);
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--cream);
+  }
+
+  .callout{
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    border: 1px solid;
+  }
+  .callout.flex{
+    background: rgba(227,160,8,0.08);
+    border-color: rgba(227,160,8,0.3);
+  }
+  .callout.flex b{ color: var(--turmeric); }
+  .callout.med{
+    background: rgba(193,97,63,0.08);
+    border-color: rgba(193,97,63,0.3);
+  }
+  .callout.med b{ color: var(--avoid); }
+
+  /* ---------- FOODS CHIPS ---------- */
+
+  section.foods{ padding: 30px 0 6px; }
+  .chip-groups{ display:flex; flex-direction: column; gap: 16px; }
+  .chip-row .col-title{
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+  }
+  .chip-row.more .col-title{ color: var(--eat); }
+  .chip-row.limit .col-title{ color: var(--avoid); }
+  .chips{ display:flex; flex-wrap:wrap; gap: 7px; }
+  .chips span{
+    font-size: 12.5px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--steel-line);
+  }
+  .chip-row.more .chips span{ color: var(--eat); border-color: var(--eat-dim); }
+  .chip-row.limit .chips span{ color: var(--avoid); border-color: var(--avoid-dim); opacity:0.85; }
+
+  /* ---------- FOOTER ---------- */
+
+  footer{
+    padding: 36px 0 10px;
+    text-align:center;
+    color: var(--muted-2);
+    font-size: 12.5px;
+    border-top: 1px solid var(--steel-line);
+    margin-top: 34px;
+  }
+  footer b{ color: var(--muted); }
+
+  /* ---------- RESPONSIVE ---------- */
+
+  @media (max-width: 560px){
+    .change-grid{ grid-template-columns: 1fr; }
+    .meal-body{ grid-template-columns: 1fr; }
+    .col.choose{ border-right:none; border-bottom: 1px solid var(--steel-line); }
+    .rule-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--turmeric);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Hostel Mess Plan · Week 1</div>
+    <h1>Your tray, <em>planned out</em>.</h1>
+    <p class="hero-sub">A day-by-day guide to eating well from the mess menu alone — built around a steady, sustainable cut, not restriction.</p>
+
+    <div class="gauge-block">
+      <div class="gauge-labels"><span>Current: <b>110 kg</b></span><span>Target: <b>70–75 kg</b></span></div>
+      <div class="gauge-track">
+        <div class="gauge-fill"></div>
+        <div class="gauge-target"></div>
+      </div>
+      <div class="gauge-foot">
+        <span>Height 167 cm</span>
+        <span>Est. pace 2–4 kg / month</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="changes">
+    <div class="section-title">What's new this pass</div>
+    <p class="section-note">Six adjustments folded into the plan below, based on the review.</p>
+    <div class="change-grid">
+      <div class="change-card">
+        <span class="tag">Protein</span>
+        <p>Added a <b>boiled egg or extra dal</b> to the lighter breakfasts (Mon, Wed, Sun) — look for the badge on those cards.</p>
+      </div>
+      <div class="change-card">
+        <span class="tag">Strength</span>
+        <p>A short <b>bodyweight circuit</b> added 2–3×/week to protect muscle while walking does the cardio work.</p>
+      </div>
+      <div class="change-card">
+        <span class="tag">Priority</span>
+        <p>Salad and buttermilk are now <b>non-negotiable</b>, not optional add-ons — they're doing the fibre and protein work.</p>
+      </div>
+      <div class="change-card">
+        <span class="tag">Joints</span>
+        <p>Split the daily steps into <b>2–3 shorter walks</b> instead of one long one, and wear proper shoes — protects knees at this weight.</p>
+      </div>
+      <div class="change-card">
+        <span class="tag">Flexibility</span>
+        <p>One <b>planned indulgent meal</b> a week, on purpose — better than an unplanned slip.</p>
+      </div>
+      <div class="change-card">
+        <span class="tag">Check-in</span>
+        <p>A <b>one-time doctor visit</b> is worth it before a 35–40 kg goal, mainly to rule out thyroid/metabolic issues.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tray">
+    <div class="section-title">Weekly tray</div>
+    <p class="section-note">Tap a day to see what to choose and what to skip.</p>
+
+    <div class="day-scroller" id="dayScroller" role="tablist" aria-label="Day of week"></div>
+
+    <h2 class="day-heading" id="dayHeading">Monday</h2>
+    <div id="mealContainer"></div>
+  </section>
+
+  <section class="rules">
+    <div class="section-title">Every day</div>
+    <div class="rule-grid">
+      <div class="rule-card"><span class="big">3–4 L</span><span class="lbl">water</span></div>
+      <div class="rule-card"><span class="big">12k+</span><span class="lbl">steps, in 2–3 walks</span></div>
+      <div class="rule-card"><span class="big">7–8 h</span><span class="lbl">sleep</span></div>
+    </div>
+
+    <div class="strength-box">
+      <h3>Strength circuit — 2–3×/week</h3>
+      <p class="why">Non-consecutive days, on top of walking. Keeps muscle while the deficit does its work. 2–3 sets each, rest as needed.</p>
+      <div class="circuit">
+        <span>Bodyweight squats</span>
+        <span>Push-ups (knees ok)</span>
+        <span>Glute bridges</span>
+        <span>Wall sit</span>
+        <span>Plank</span>
+      </div>
+    </div>
+
+    <div class="callout flex"><b>Weekly flex meal:</b> pick one meal a week to enjoy freely and without guilt. Planned indulgence beats an unplanned one.</div>
+    <div class="callout med"><b>Before you start:</b> get a quick check-up — mainly to rule out thyroid or metabolic issues, and confirm this pace is right for you.</div>
+  </section>
+
+  <section class="foods">
+    <div class="section-title">The bigger picture</div>
+    <div class="chip-groups">
+      <div class="chip-row more">
+        <div class="col-title">Eat more</div>
+        <div class="chips">
+          <span>Chicken</span><span>Egg</span><span>Paneer</span><span>Dal</span><span>Rajma</span>
+          <span>Chole</span><span>Soya</span><span>Salad</span><span>Buttermilk</span><span>Fruits</span><span>Millet</span>
+        </div>
+      </div>
+      <div class="chip-row limit">
+        <div class="col-title">Limit</div>
+        <div class="chips">
+          <span>Butter</span><span>Jam</span><span>Bread*</span><span>Paratha</span><span>Poori</span>
+          <span>Fried rice</span><span>Noodles</span><span>Gobi 65</span><span>Fries</span><span>Chips</span>
+          <span>Fryums</span><span>Ice cream</span><span>Sweets</span>
+        </div>
+      </div>
+    </div>
+    <p class="section-note" style="margin-top:10px;">*Bread only if nothing else is available.</p>
+  </section>
+
+  <footer>
+    Send next week's mess menu when it's posted — <b>this plan gets rebuilt around it, every week.</b>
+  </footer>
+
+</div>
+
+<script>
+const DATA = {
+  Monday: {
+    Breakfast: { time: "7:30–8:30 AM", boost: "Added: boiled egg for protein",
+      choose: ["2 Ghee Pongal (small)", "Sambar (unlimited)", "Coconut chutney (1 tbsp)", "1 Vadai", "Boiled egg", "Tea/Coffee — no sugar, or milk"],
+      avoid: ["Bread", "Butter", "Jam", "Extra ghee", "Curd rice"] },
+    Lunch: { choose: ["2 Chapathi", "Green Peas Masala", "Dal Lasooni", "Raw Banana Chops", "Salad — priority", "Buttermilk", "½ cup rice, only if still hungry"],
+      avoid: ["Variety Rice", "Gobi 65", "Fryums", "Payasam"] },
+    Dinner: { choose: ["2 Dosa", "Special Chutney", "Rasam", "Veg Salad", "1 Banana"],
+      avoid: ["Malabar Paratha", "Fried Rice", "Variety Rice", "Fryums"] }
+  },
+  Tuesday: {
+    Breakfast: { choose: ["3 Idly", "Veg Kosthu", "Chutney", "Masala Omelette", "Tea — no sugar"],
+      avoid: ["Bread", "Butter", "Jam"] },
+    Lunch: { choose: ["Jeera Pulao (small)", "Bagara Dal", "Lauki Subji", "Usili", "Salad — priority", "Buttermilk"],
+      avoid: ["Luchi", "Sweet", "Fryums"] },
+    Dinner: { choose: ["2 Chapathi", "Chicken Gravy", "Veg Salad", "Dal Fry", "Milk"],
+      avoid: ["Fried Rice", "Noodles", "Paratha"] }
+  },
+  Wednesday: {
+    Breakfast: { boost: "Added: boiled egg for protein",
+      choose: ["2 Millet Dosa", "Sambar", "Chutney", "Banana", "Boiled egg"],
+      avoid: ["Bread", "Butter", "Jam"] },
+    Lunch: { choose: ["2 Chapathi", "Soya Kasa", "Mysore Dal Fry", "Yam Roast", "Salad — priority", "Buttermilk"],
+      avoid: ["Pulao", "Fryums"] },
+    Dinner: { choose: ["Chicken Masala", "2 Chapathi", "Veg Salad", "Milk"],
+      avoid: ["Extra Rice"] }
+  },
+  Thursday: {
+    Breakfast: { choose: ["2 Set Dosa", "Coconut Chutney", "Boiled Egg", "Tea — no sugar"],
+      avoid: ["Bread", "Butter", "Jam"] },
+    Lunch: { choose: ["Paneer Tadka", "Kadai Vegetables", "Beetroot", "2 Chapathi (preferred) or 2 Poori", "Salad — priority", "Buttermilk"],
+      avoid: ["Extra Poori", "Fryums"] },
+    Dinner: { choose: ["Rajma Paneer", "2 Chapathi", "Salad", "Milk"],
+      avoid: ["Ice Cream", "Pulao"] }
+  },
+  Friday: {
+    Breakfast: { choose: ["2 Set Dosa", "Vada Curry", "Boiled Egg"],
+      avoid: ["Bread"] },
+    Lunch: { choose: ["Veg Biryani (small)", "Raita", "Moong Dal", "Salad — priority", "Buttermilk"],
+      avoid: ["Jamun", "Bread Halwa", "Chips"] },
+    Dinner: { choose: ["Chole", "2 Chapathi (preferred) or 2 Bhatura", "Fish Gravy", "Salad"],
+      avoid: ["Extra Rice"] }
+  },
+  Saturday: {
+    Breakfast: { choose: ["2 Chapathi", "Veg Khurma", "Boiled Egg"],
+      avoid: ["Bread", "Butter", "Jam"] },
+    Lunch: { choose: ["2 Butter Roti", "Paneer Masala", "Dal Makhni", "Salad — priority", "Buttermilk"],
+      avoid: ["Biryani"] },
+    Dinner: { choose: ["Rajma", "3 Idly", "Salad", "Milk"],
+      avoid: ["French Fries"] }
+  },
+  Sunday: {
+    Breakfast: { boost: "Added: boiled egg for protein",
+      choose: ["Veg Upma", "Boiled egg", "Tea — no sugar"],
+      avoid: ["Chole Poori"] },
+    Lunch: { choose: ["Chicken", "2 Chapathi", "Dal", "Poriyal", "Salad — priority", "Buttermilk"],
+      avoid: ["Pulao"] },
+    Dinner: { choose: ["1 Stuffed Paratha", "Curd", "Moong Dal", "Salad", "Milk"],
+      avoid: ["Ice Cream"] }
+  }
+};
+
+const DAYS = Object.keys(DATA);
+const SHORT = { Monday:"M", Tuesday:"T", Wednesday:"W", Thursday:"T", Friday:"F", Saturday:"S", Sunday:"S" };
+
+const scroller = document.getElementById('dayScroller');
+const heading = document.getElementById('dayHeading');
+const container = document.getElementById('mealContainer');
+
+function renderTabs(active){
+  scroller.innerHTML = "";
+  DAYS.forEach(day => {
+    const tab = document.createElement('div');
+    tab.className = 'day-tab' + (day === active ? ' active' : '');
+    tab.setAttribute('role','tab');
+    tab.setAttribute('tabindex','0');
+    tab.innerHTML = `<span class="d">${SHORT[day]}</span><span class="full">${day.slice(0,3)}</span>`;
+    tab.addEventListener('click', () => selectDay(day));
+    tab.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') selectDay(day); });
+    scroller.appendChild(tab);
+  });
+}
+
+function renderMeals(day){
+  heading.textContent = day;
+  container.innerHTML = "";
+  const meals = DATA[day];
+  Object.keys(meals).forEach(mealName => {
+    const m = meals[mealName];
+    const comp = document.createElement('div');
+    comp.className = 'compartment';
+    comp.innerHTML = `
+      <div class="compartment-head">
+        <span class="meal-name">${mealName}</span>
+        ${m.time ? `<span class="meal-time">${m.time}</span>` : ""}
+      </div>
+      ${m.boost ? `<div class="boost-badge">${m.boost}</div>` : ""}
+      <div class="meal-body">
+        <div class="col choose">
+          <div class="col-title">Choose</div>
+          <ul class="food-list">${m.choose.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="col avoid">
+          <div class="col-title">Avoid</div>
+          <ul class="food-list">${m.avoid.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+    container.appendChild(comp);
+  });
+}
+
+function selectDay(day){
+  renderTabs(day);
+  renderMeals(day);
+  scroller.querySelector('.day-tab.active')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+// default to today if it's a weekday in our list, else Monday
+const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+selectDay(DAYS.includes(todayName) ? todayName : 'Monday');
+</script>
+
+</body>
+</html>
